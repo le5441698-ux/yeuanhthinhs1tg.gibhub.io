@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#080713" />
-  <meta name="description" content="Một lời nhắn chân thành được gửi đi dưới bầu trời đầy sao." />
-  <title>For Someone Special — Một lời muốn nói</title>
+  <meta name="description" content="Một lời nhắn chân thành, một nụ cười, một khoảnh khắc và một món quà bí mật." />
+  <title>Một điều muốn nói — A Little Universe</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -83,6 +83,49 @@
     .moment h3 { font:500 29px var(--serif); margin:35px 0 10px; }
     .moment p { margin:0; color:#a99aac; font-size:12px; line-height:1.9; }
     .moment-glow { position:absolute; width:130px; height:130px; right:-65px; bottom:-70px; background:rgba(255,104,163,.14); border-radius:50%; filter:blur(25px); }
+
+
+    .moment { min-height:0; }
+    .moment h3 { margin:22px 0 10px; }
+    .moment-media { display:block; width:100%; margin-top:18px; border-radius:4px; overflow:hidden; border:1px solid rgba(255,181,210,.2); background:rgba(0,0,0,.22); }
+    .moment-media img { display:block; width:100%; height:245px; object-fit:cover; object-position:center 34%; transition:transform .7s ease, filter .7s ease; }
+    .moment:hover .moment-media img { transform:scale(1.035); filter:saturate(1.08); }
+    .moment-media video { display:block; width:100%; max-height:310px; aspect-ratio:9/16; object-fit:cover; background:#080713; }
+    .media-caption { color:#cbb5c5; font-size:10px; line-height:1.7; margin-top:9px; letter-spacing:.04em; }
+    .gift-section { text-align:center; overflow:hidden; }
+    .gift-intro { max-width:680px; margin:0 auto; }
+    .gift-intro p { color:var(--muted); font-size:13px; line-height:2; }
+    .gift-stage { min-height:390px; display:grid; place-items:center; perspective:1100px; position:relative; margin:34px auto 0; }
+    .gift-glow { position:absolute; width:300px; height:180px; border-radius:50%; background:rgba(255,103,169,.18); filter:blur(55px); bottom:40px; }
+    .gift-box { width:190px; height:155px; position:relative; transform-style:preserve-3d; transform:translateY(20px); filter:drop-shadow(0 22px 35px rgba(0,0,0,.35)); }
+    .gift-base { position:absolute; left:0; bottom:0; width:190px; height:125px; border-radius:8px 8px 13px 13px; background:linear-gradient(125deg,#a5215d,#e64b8e 48%,#8f1d55); box-shadow:inset 0 2px 10px rgba(255,255,255,.25), inset 0 -12px 20px rgba(55,0,30,.25); }
+    .gift-base::before { content:''; position:absolute; left:76px; top:0; width:38px; height:100%; background:linear-gradient(90deg,#f8d69b,#fff0c7,#d4a65f); box-shadow:0 0 16px rgba(255,221,157,.2); }
+    .gift-lid { position:absolute; z-index:3; width:210px; height:43px; left:-10px; top:25px; border-radius:8px; transform-origin:12px 37px; transform:rotateX(0deg) translateZ(5px); background:linear-gradient(120deg,#d94383,#ff8db9 52%,#a5255f); box-shadow:inset 0 3px 9px rgba(255,255,255,.35),0 8px 16px rgba(0,0,0,.2); transition:transform 1s cubic-bezier(.2,.8,.2,1); }
+    .gift-lid::before { content:''; position:absolute; left:85px; top:0; width:38px; height:100%; background:linear-gradient(90deg,#f8d69b,#fff0c7,#d4a65f); }
+    .gift-bow { position:absolute; z-index:4; top:-5px; left:78px; width:36px; height:28px; border:7px solid #ffe5b3; border-radius:50% 50% 12% 50%; transform:rotate(25deg); filter:drop-shadow(0 2px 4px rgba(0,0,0,.2)); transition:transform .8s ease,opacity .5s; }
+    .gift-bow::after { content:''; position:absolute; width:36px; height:28px; left:12px; top:-7px; border:7px solid #e9c58d; border-radius:50% 50% 50% 12%; transform:rotate(55deg); }
+    .gift-ribbon-front { position:absolute; z-index:2; left:76px; bottom:0; width:38px; height:125px; background:linear-gradient(90deg,#f8d69b,#fff0c7,#d4a65f); }
+    .gift-open .gift-lid { transform:rotateX(66deg) translateY(-45px) translateZ(35px); }
+    .gift-open .gift-bow { transform:translateY(-48px) rotate(22deg) scale(.8); opacity:0; }
+    .gift-surprise { position:absolute; z-index:1; left:50%; bottom:115px; width:min(330px,82vw); transform:translate(-50%,30px) scale(.7); opacity:0; pointer-events:none; padding:20px 22px; border:1px solid rgba(255,220,171,.42); border-radius:14px; background:linear-gradient(145deg,rgba(255,236,244,.97),rgba(238,211,225,.97)); color:#48243b; box-shadow:0 18px 60px rgba(0,0,0,.35),0 0 45px rgba(255,144,188,.2); transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1); }
+    .gift-open .gift-surprise { opacity:1; transform:translate(-50%,-40px) scale(1); }
+    .gift-surprise small { display:block; color:#9e5479; letter-spacing:.2em; text-transform:uppercase; font-size:9px; margin-bottom:9px; }
+    .gift-surprise strong { display:block; font:italic 29px var(--serif); margin-bottom:7px; }
+    .gift-surprise p { color:#765369; font:14px/1.75 var(--serif); margin:0; }
+    .gift-action { position:relative; z-index:4; margin-top:-2px; }
+    .reply-form { text-align:left; margin-top:24px; }
+    .reply-form label { display:block; color:#f0dce7; font-size:10px; letter-spacing:.12em; text-transform:uppercase; margin:14px 0 7px; }
+    .reply-form input,.reply-form textarea { width:100%; border:1px solid rgba(255,181,210,.24); border-radius:9px; padding:13px 14px; color:#fff5fa; background:rgba(255,255,255,.055); font:13px/1.6 var(--sans); outline:none; }
+    .reply-form input:focus,.reply-form textarea:focus { border-color:rgba(255,181,210,.72); box-shadow:0 0 0 3px rgba(255,116,173,.1); }
+    .reply-form textarea { min-height:125px; resize:vertical; }
+    .reply-form .form-note { color:#9f8ca4; font-size:10px; line-height:1.7; margin:12px 0 18px; }
+    .reply-form .form-actions { display:flex; justify-content:center; }
+    .reply-form .btn { justify-content:center; }
+    @media (max-width:620px) {
+      .moment-media img { height:280px; }
+      .gift-stage { min-height:350px; }
+      .gift-surprise { bottom:105px; }
+    }
 
     .quote-section { min-height:530px; display:grid; place-items:center; text-align:center; padding-top:100px; padding-bottom:100px; overflow:hidden; }
     .quote-section::before,.quote-section::after { content:''; position:absolute; width:340px; height:340px; border:1px solid rgba(255,181,210,.12); border-radius:50%; }
@@ -176,6 +219,7 @@
     <a class="brand" href="#home"><span class="brand-mark">✦</span><span>One little universe</span></a>
     <nav class="nav-links" aria-label="Điều hướng">
       <a href="#story">Câu chuyện</a>
+      <a href="#gift">Hộp quà bí mật</a>
       <a href="#letter">Lời nhắn</a>
       <a class="nav-cta" href="#letter">Dành cho bạn ↗</a>
     </nav>
@@ -209,8 +253,8 @@
         <p class="intro-copy">Không cần một khung cảnh hoàn hảo hay những lời hoa mỹ. Có những cảm xúc lớn lên từ một nụ cười, một câu chuyện vu vơ, hay chỉ đơn giản là cảm giác vui hơn khi nhìn thấy ai đó.</p>
       </div>
       <div class="moments">
-        <article class="moment"><div class="moment-no">01 / A smile</div><h3>Một nụ cười</h3><p>Có những ngày bình thường bỗng trở nên đáng nhớ chỉ vì một nụ cười rất đỗi tự nhiên.</p><div class="moment-glow"></div></article>
-        <article class="moment"><div class="moment-no">02 / A moment</div><h3>Một khoảnh khắc</h3><p>Những cuộc trò chuyện giản dị đôi khi lại ở lại trong tâm trí lâu hơn mình nghĩ.</p><div class="moment-glow"></div></article>
+        <article class="moment"><div class="moment-no">01 / A smile</div><h3>Một nụ cười</h3><p>Có những ngày bình thường bỗng trở nên đáng nhớ chỉ vì một nụ cười rất đỗi tự nhiên.</p><figure class="moment-media"><img src="thinhcuoi.webp" alt="Bức ảnh nụ cười được gửi gắm trong lời nhắn" loading="lazy"></figure><div class="media-caption">Một nụ cười, được giữ lại như một điều thật đẹp. ♡</div><div class="moment-glow"></div></article>
+        <article class="moment"><div class="moment-no">02 / A moment</div><h3>Một khoảnh khắc</h3><p>Những điều ngắn ngủi đôi khi lại ở lại trong tâm trí lâu hơn mình nghĩ.</p><figure class="moment-media"><video controls playsinline preload="metadata" poster="thinhcuoi.webp"><source src="motkhoangkhac.mp4" type="video/mp4">Trình duyệt của bạn không hỗ trợ video.</video></figure><div class="media-caption">Một khoảnh khắc nhỏ, nhưng đáng để nhớ lại.</div><div class="moment-glow"></div></article>
         <article class="moment"><div class="moment-no">03 / A feeling</div><h3>Một cảm xúc</h3><p>Và rồi nhận ra, sự hiện diện của một người có thể làm một ngày thêm ấm áp.</p><div class="moment-glow"></div></article>
       </div>
     </section>
@@ -221,6 +265,27 @@
         <p class="quote-text">Có những người không cần làm điều gì đặc biệt, chỉ cần xuất hiện thôi cũng đủ khiến một ngày trở nên đặc biệt.</p>
         <div class="quote-sub">A thought from the heart</div>
       </div>
+    </section>
+
+    <section class="section gift-section" id="gift">
+      <div class="gift-intro reveal">
+        <div class="section-kicker" style="justify-content:center">A little secret</div>
+        <h2 class="section-title">Có một món quà<br><em>đang chờ được mở.</em></h2>
+        <p>Không phải món quà đắt tiền hay điều gì quá lớn lao. Chỉ là một bí mật nhỏ mình đã cất ở đây, dành riêng cho người đang đọc những dòng này.</p>
+      </div>
+      <div class="gift-stage" id="giftStage">
+        <div class="gift-glow"></div>
+        <div class="gift-surprise" id="giftSurprise" aria-live="polite">
+          <small>A secret from my heart</small>
+          <strong>Bất ngờ chưa? ✨</strong>
+          <p>Món quà bí mật là lời nhắn này: mong bạn luôn có thật nhiều lý do để mỉm cười. Và cảm ơn vì đã xuất hiện trong câu chuyện nhỏ của mình. ♡</p>
+        </div>
+        <div class="gift-box" aria-hidden="true">
+          <div class="gift-base"></div><div class="gift-ribbon-front"></div>
+          <div class="gift-lid"></div><div class="gift-bow"></div>
+        </div>
+      </div>
+      <div class="gift-action"><button class="btn btn-primary" id="openGift" aria-expanded="false">Mở hộp quà bí mật <span>✧</span></button></div>
     </section>
 
     <section class="section letter-section" id="letter">
@@ -262,9 +327,19 @@ Mình không mong bạn phải đưa ra câu trả lời ngay lúc này. Chỉ m
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <div class="modal-heart">♥</div>
-      <h3 id="modalTitle">Cảm ơn bạn.</h3>
-      <p>Mình chỉ muốn gửi đến bạn một điều chân thành. Bạn không cần phải trả lời ngay, cũng không cần cảm thấy áp lực. Hãy cứ là chính bạn nhé.</p>
-      <button class="modal-close" id="closeModal">Đóng lá thư</button>
+      <h3 id="modalTitle">Một lời hồi đáp</h3>
+      <p>Cảm ơn bạn đã đọc đến đây. Nếu muốn gửi lại một lời nhắn, bạn có thể viết ngay bên dưới. Không có câu trả lời nào phải vội vàng cả.</p>
+      <form class="reply-form" id="replyForm">
+        <label for="replyName">Tên của bạn</label>
+        <input id="replyName" name="name" type="text" maxlength="80" placeholder="Bạn muốn mình gọi bạn là gì?" required>
+        <label for="replyEmail">Email (không bắt buộc)</label>
+        <input id="replyEmail" name="email" type="email" maxlength="120" placeholder="Để mình có thể hồi âm">
+        <label for="replyMessage">Lời hồi đáp</label>
+        <textarea id="replyMessage" name="message" maxlength="3000" placeholder="Viết điều bạn muốn nói ở đây..." required></textarea>
+        <p class="form-note">Khi nhấn gửi, Gmail sẽ mở cửa sổ soạn thư với nội dung đã điền sẵn. Bạn cần đăng nhập Gmail (nếu được hỏi) và nhấn Gửi để hoàn tất.</p>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Gửi lời hồi đáp <span>♡</span></button></div>
+      </form>
+      <button class="modal-close" id="closeModal" style="margin-top:18px">Đóng</button>
     </div>
   </div>
 
@@ -276,6 +351,7 @@ Mình không mong bạn phải đưa ra câu trả lời ngay lúc này. Chỉ m
     const CONFIG = {
       recipient: 'bạn',
       sender: 'Một người rất quý bạn',
+      replyEmail: 'le5441698@gmail.com',
       letter: 'Có lẽ bạn chưa biết, nhưng mình rất vui mỗi khi được trò chuyện và ở gần bạn. Mình quý cách bạn là chính mình, quý những điều nhỏ bé làm nên con người bạn.\n\nMình không mong bạn phải đưa ra câu trả lời ngay lúc này. Chỉ muốn thành thật với cảm xúc của mình và hy vọng lời nhắn này có thể khiến bạn mỉm cười.'
     };
     // Apply personalized text without changing the layout.
@@ -443,6 +519,33 @@ Mình không mong bạn phải đưa ra câu trả lời ngay lúc này. Chỉ m
         setTimeout(()=>el.remove(),1400);
       }
     }
+
+
+    // Reply form: GitHub Pages is static, so use mailto to open the visitor's email app.
+    document.getElementById('replyForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('replyName').value.trim();
+      const email = document.getElementById('replyEmail').value.trim();
+      const message = document.getElementById('replyMessage').value.trim();
+      if (!name || !message) return;
+      const subject = `Lời hồi đáp từ ${name}`;
+      const body = `Xin chào,\n\n${message}\n\n— ${name}${email ? `\nEmail để hồi âm: ${email}` : ''}`;
+      const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONFIG.replyEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(gmailCompose, '_blank', 'noopener');
+      toast.textContent = 'Ứng dụng email đã được yêu cầu mở. Hãy nhấn Gửi để hoàn tất nhé. ♡';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 5000);
+    });
+
+    // Secret gift box interaction.
+    const giftStage = document.getElementById('giftStage');
+    const openGiftButton = document.getElementById('openGift');
+    openGiftButton.addEventListener('click', () => {
+      const isOpen = giftStage.classList.toggle('gift-open');
+      openGiftButton.setAttribute('aria-expanded', String(isOpen));
+      openGiftButton.innerHTML = isOpen ? 'Đóng hộp quà <span>↻</span>' : 'Mở hộp quà bí mật <span>✧</span>';
+      if (isOpen) burst();
+    });
   </script>
 </body>
 </html>

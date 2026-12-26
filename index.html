@@ -57,7 +57,7 @@ button.secondary,.download.secondary{background:#2a405e;color:var(--text)}button
 </div>
 <section class="panel">
  <b>Nhập dữ liệu từ Excel</b>
- <p class="note">Chọn tệp Excel (.xlsx hoặc .xls) theo đúng mẫu. Trang web đọc trang tính đầu tiên và nhận diện 3 cột: <b>Lần đo</b>, <b>Số phút</b>, <b>Nhiệt độ C</b>.</p>
+ <p class="note">Chọn tệp Excel (.xlsx, .xls hoặc .csv). Trang web tự tìm sheet và hàng tiêu đề có cột thời gian (Số phút) và nhiệt độ (Nhiệt độ C); cột Lần đo không bắt buộc.</p>
  <div class="fields">
   <label><span class="label">CHỌN FILE EXCEL</span><input id="excelFile" type="file" accept=".xlsx,.xls,.csv"></label>
   <label><span class="label">NHIỆT ĐỘ THAM CHIẾU (°C) – NẾU CÓ</span><input id="reference" type="number" min="10" max="100" step="any" placeholder="Ví dụ: 80"></label>
@@ -142,21 +142,89 @@ function pointerValue(e){let r=canvas.getBoundingClientRect(),p={top:14,bottom:3
 canvas.addEventListener('pointerdown',e=>{if(!data.length)return;drag=true;canvas.setPointerCapture(e.pointerId);setLatest(pointerValue(e))});
 canvas.addEventListener('pointermove',e=>{if(drag)setLatest(pointerValue(e))});
 canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
+async function ensureXLSX(){
+ if(typeof XLSX!=='undefined')return;
+ const sources=[
+  'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+  'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'
+ ];
+ for(const url of sources){
+  try{
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=url;script.onload=resolve;script.onerror=()=>reject(new Error('Không tải được '+url));
+    document.head.appendChild(script);
+   });
+   if(typeof XLSX!=='undefined')return;
+  }catch(e){}
+ }
+ throw new Error('Không tải được thư viện đọc Excel. Hãy kiểm tra Internet hoặc thử lại sau.');
+}
+function normalizeHeader(v){
+ return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()
+  .replace(/[^a-z0-9]/g,'');
+}
+function parseCellNumber(value){
+ if(typeof value==='number')return Number.isFinite(value)?value:NaN;
+ if(value===null||value===undefined)return NaN;
+ let s=String(value).trim().replace(/\s/g,'').replace(/[°º]/g,'').replace(/c$/i,'');
+ if(!s)return NaN;
+ // Hỗ trợ số thập phân kiểu Việt Nam (85,5) và kiểu quốc tế (85.5).
+ if(s.includes(',')&&!s.includes('.'))s=s.replace(',','.');
+ else if(s.includes(',')&&s.includes('.'))s=s.replace(/,/g,'');
+ const n=Number(s);
+ return Number.isFinite(n)?n:NaN;
+}
 $('import').onclick=async()=>{
- const f=$('excelFile').files[0];if(!f){$('fileStatus').textContent='Bạn chưa chọn file Excel.';return}
- if(typeof XLSX==='undefined'){$('fileStatus').textContent='Không tải được bộ đọc Excel. Hãy kiểm tra kết nối Internet rồi tải lại trang.';return}
+ const f=$('excelFile').files[0];
+ if(!f){$('fileStatus').textContent='Bạn chưa chọn file Excel.';return}
+ $('fileStatus').textContent='Đang đọc file Excel...';
  try{
-  const buf=await f.arrayBuffer(),book=XLSX.read(buf,{type:'array'}),sheet=book.Sheets[book.SheetNames[0]],rows=XLSX.utils.sheet_to_json(sheet,{defval:null,raw:true});
-  if(!rows.length)throw Error('File không có dữ liệu bên dưới hàng tiêu đề.');
-  const keys=Object.keys(rows[0]),findKey=(wanted)=>keys.find(k=>String(k).trim().toLowerCase()===wanted.toLowerCase());
-  const kTime=findKey('Số phút'),kTemp=findKey('Nhiệt độ C');
-  if(!kTime||!kTemp)throw Error('Sai tiêu đề cột. Cần đúng: “Lần đo”, “Số phút”, “Nhiệt độ C”.');
-  const parsed=rows.map((r,i)=>({time:Number(r[kTime]),temp:Number(r[kTemp]),source:'Excel'})).filter(v=>Number.isFinite(v.time)&&Number.isFinite(v.temp));
-  if(!parsed.length)throw Error('Không tìm thấy dòng dữ liệu hợp lệ.');
-  if(parsed.some(v=>v.time<0||v.temp<10||v.temp>100))throw Error('Dữ liệu có thời gian âm hoặc nhiệt độ ngoài khoảng 10–100°C. Hãy sửa file và nhập lại.');
-  data=parsed.sort((a,b)=>a.time-b.time);update();
-  $('fileStatus').innerHTML='<span class="good">Đã nhập '+data.length+' dòng dữ liệu từ '+f.name+' và cập nhật đồ thị.</span>';
- }catch(err){$('fileStatus').innerHTML='<span class="warn">'+err.message.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]))+'</span>'}
+  await ensureXLSX();
+  const buf=await f.arrayBuffer();
+  const book=XLSX.read(buf,{type:'array',cellDates:false});
+  if(!book.SheetNames.length)throw Error('File Excel không có trang tính.');
+  const aliases={
+   time:['sophut','thoigian','thoigianphut','phut','time','minutes','minute'],
+   temp:['nhietdoc','nhietdo','temperature','temp','nhietdodec','nhietdocelsius'],
+   index:['lan do','lando','stt','solando','measurement','no']
+  };
+  let chosen=null;
+  // Tìm hàng tiêu đề trong 20 hàng đầu của mọi sheet, không bắt buộc phải ở hàng 1.
+  for(const sheetName of book.SheetNames){
+   const sheet=book.Sheets[sheetName];
+   const matrix=XLSX.utils.sheet_to_json(sheet,{header:1,defval:null,raw:false});
+   for(let ri=0;ri<Math.min(matrix.length,20);ri++){
+    const headers=matrix[ri].map(normalizeHeader);
+    const ti=headers.findIndex(h=>aliases.time.includes(h));
+    const te=headers.findIndex(h=>aliases.temp.includes(h));
+    if(ti>=0&&te>=0){chosen={sheetName,matrix,headerRow:ri,timeCol:ti,tempCol:te};break}
+   }
+   if(chosen)break;
+  }
+  if(!chosen)throw Error('Không tìm thấy cột thời gian và nhiệt độ. Hãy dùng tiêu đề “Số phút” và “Nhiệt độ C”.');
+  const parsed=[],invalid=[];
+  for(let ri=chosen.headerRow+1;ri<chosen.matrix.length;ri++){
+   const row=chosen.matrix[ri]||[];
+   const rawTime=row[chosen.timeCol],rawTemp=row[chosen.tempCol];
+   if((rawTime===null||String(rawTime).trim()==='')&&(rawTemp===null||String(rawTemp).trim()===''))continue;
+   const time=parseCellNumber(rawTime),temp=parseCellNumber(rawTemp);
+   if(!Number.isFinite(time)||!Number.isFinite(temp)){invalid.push(ri+1);continue}
+   if(time<0||temp<10||temp>100)throw Error('Dòng '+(ri+1)+' có thời gian âm hoặc nhiệt độ ngoài khoảng 10–100°C.');
+   parsed.push({time,temp,source:'Excel'});
+  }
+  if(!parsed.length){
+   const detail=invalid.length?' Các dòng không đọc được: '+invalid.slice(0,8).join(', ')+'.':'';
+   throw Error('Không tìm thấy dòng dữ liệu hợp lệ trong sheet “'+chosen.sheetName+'”.'+detail);
+  }
+  data=parsed.sort((a,b)=>a.time-b.time);
+  update();
+  const skipped=invalid.length?' Bỏ qua '+invalid.length+' dòng không phải số (dòng '+invalid.slice(0,8).join(', ')+').':'';
+  $('fileStatus').innerHTML='<span class="good">Đã nhập '+data.length+' dòng từ sheet “'+chosen.sheetName+'” và cập nhật đồ thị.</span>'+skipped;
+ }catch(err){
+  $('fileStatus').innerHTML='<span class="warn">'+String(err.message||err).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]))+'</span>';
+ }
 };
 $('reset').onclick=()=>{data=[];$('fileStatus').textContent='Đã xóa dữ liệu mô phỏng.';update()};
 window.addEventListener('resize',draw);update();
